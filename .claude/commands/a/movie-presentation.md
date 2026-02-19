@@ -127,7 +127,7 @@ Use TMDB image URLs as the primary source:
 - Stills/backdrops: `https://image.tmdb.org/t/p/w780/<backdrop_path>`
 - Lineage thumbnails: `https://image.tmdb.org/t/p/w200/<poster_path>`
 
-Look up the correct TMDB image paths for each film. If unsure of the exact path, use your best knowledge of the poster file paths. If no TMDB path is known, use a Wikimedia Commons image URL as a fallback.
+**CRITICAL: Do not guess TMDB poster paths.** TMDB paths look random (e.g., `/r63LaAngw0LAkgYmvA5gllmOUjm.jpg`) and cannot be reliably guessed. To find the correct path, use WebSearch to look up each film on `themoviedb.org` and extract the poster path from the page metadata. Verify every URL actually returns an image before including it. If you cannot verify a TMDB path, use a Wikimedia Commons image URL as a fallback.
 
 ### Image Requirements
 
@@ -246,3 +246,41 @@ Conversational-literate Russian. Use ты form, not вы. No formal or academic 
 10. **Save the file to the project root** and tell the user the filename when done.
 11. Include `<meta name="viewport" content="width=device-width, initial-scale=1">` for proper mobile rendering.
 12. Each slide is a full-viewport section (`min-height: 100vh`) inside a scroll-snap container.
+
+---
+
+## TV-Optimized Layout
+
+These presentations are designed for TV viewing (16:9, couch distance). All sizes must be scaled for readability from across a room.
+
+### Content Sizing
+
+| Element | Size |
+|---------|------|
+| Content max-width | `960px` |
+| Slide padding | `4rem` vertical, `5vw` horizontal |
+| Hero title | `clamp(5rem, 14vw, 14rem)` |
+| Hero meta (year/director) | `1.4rem` |
+| Hero tagline | `1.4rem`, max-width `560px` |
+| Slide labels | `1.1rem` |
+| Body text (premise, craft, CTA) | `1.5-1.6rem`, line-height `1.8` |
+| People names | `1.3rem` |
+| People descriptions | `1.15rem` |
+| Watch-for list items | `1.35rem` |
+| Watch-for numbers | `1.7rem` |
+| Lineage headings | `1rem` |
+| Lineage posters | `90px` width |
+| Lineage titles | `1.15rem` |
+| Lineage descriptions | `1.05rem` |
+| Verdict quote | `1.7rem` |
+| Verdict body | `1.4rem` |
+| CTA text | `1.6rem` |
+| CTA closer | `1.5rem` |
+| Indicators | `10px` dots |
+| Hero poster | `480px` wide, max `50vw` |
+
+### Context slide layout
+Left-aligned with `margin-left: 12vw`, max-width `820px`.
+
+### Mobile override
+At `max-width: 600px`, scale body text down to `~1.05rem`, hero title to `clamp(3rem, 14vw, 6rem)`, context margin to `1.5rem`, lineage films to single column.
