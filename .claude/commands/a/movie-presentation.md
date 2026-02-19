@@ -36,11 +36,13 @@ Orchestrated entrance animation:
 
 One sentence maximum of premise — just enough to orient, no more. Then: historical and cinematic context. What was happening in cinema when this film appeared? What movement or wave did it belong to? What cultural moment produced it? Why did this film need to exist at that time?
 
+Layout: left-aligned with generous left margin, not centered.
+
 ### Slide 3 — Создатели (The People)
 
 Director with a one-line description of their style/signature. 3-4 key cast members listed with character first names only — no plot context whatsoever. Writer and cinematographer if notable.
 
-Layout: asymmetric, not a centered list. Use red accent dividers (vertical lines or horizontal rules in accent2 color) to separate sections visually. Names in accent color, descriptions in primary text.
+Layout: asymmetric, not a centered list. Use accent dividers (vertical lines or horizontal rules in accent2 color) to separate sections visually. Names in accent1 color, descriptions in primary text.
 
 ### Slide 4 — Мастерство (The Craft)
 
@@ -65,11 +67,11 @@ Poster thumbnails displayed in a horizontal row next to each film entry. Film ti
 
 ### Slide 7 — Почему это важно (Why It Matters)
 
-Themes, legacy, and critical reception merged into one cohesive slide. What ideas does this film grapple with? One notable critic quote (attributed). Rotten Tomatoes score or critical consensus. Key awards or nominations. Its place in cinema history — not as a list of facts, but as a narrative of significance.
+Themes, legacy, and critical reception merged into one cohesive slide. What ideas does this film grapple with? One notable critic quote (attributed, styled in accent1 color or italic to set it apart). Rotten Tomatoes score or critical consensus. Key awards or nominations. Its place in cinema history — not as a list of facts, but as a narrative of significance.
 
 ### Slide 8 — Смотреть (Go Watch It)
 
-A punchy Russian closing — 2-3 sentences. Direct, confident, makes the viewer want to press play immediately. One rhetorical question or provocative thought in gold italic. Small "Generated with Claude" footer in muted gray at the bottom.
+A punchy Russian closing — 2-3 sentences. Direct, confident, makes the viewer want to press play immediately. One rhetorical question or provocative thought in accent1 color, italic. Small "Generated with Claude" footer in muted gray at the bottom.
 
 ---
 
@@ -92,7 +94,7 @@ Each theme has a prescribed font pairing. Load from Google Fonts via `<link>` ta
 
 - **Noir / Gilded**: Serif display (`Playfair Display` or `DM Serif Display`) + clean sans body (`Source Sans 3`, `Libre Franklin`)
 - **Fever**: Bold condensed display (`Bebas Neue` or `Oswald`) + light sans body (`Lato:wght@300`, `Nunito:wght@300`)
-- **Cold**: Geometric or monospace display (`Space Mono` or `JetBrains Mono`) + sans body (`Inter`, `Work Sans`)
+- **Cold**: Geometric or monospace display (`Space Mono` or `JetBrains Mono`) + sans body (`IBM Plex Sans`, `Work Sans`)
 - **Verdant**: Rounded or humanist display (`Nunito`, `Quicksand`) + soft sans body (`Open Sans`, `Lato`)
 - **Pastel**: Handwritten or slab serif display (`Caveat`, `Zilla Slab`) + readable sans body (`Source Sans 3`, `Nunito`)
 
@@ -125,7 +127,7 @@ Use TMDB image URLs as the primary source:
 - Stills/backdrops: `https://image.tmdb.org/t/p/w780/<backdrop_path>`
 - Lineage thumbnails: `https://image.tmdb.org/t/p/w200/<poster_path>`
 
-Look up the correct TMDB image paths for each film. If unsure of the exact path, use your best knowledge of the poster file paths.
+Look up the correct TMDB image paths for each film. If unsure of the exact path, use your best knowledge of the poster file paths. If no TMDB path is known, use a Wikimedia Commons image URL as a fallback.
 
 ### Image Requirements
 
@@ -171,7 +173,7 @@ Every slide uses `IntersectionObserver` (threshold ~0.15) to add a `.visible` cl
 ### Tier 3 — Interactive Details
 
 - Slide indicator dots: current dot scales up (`transform: scale(1.3)`) and changes to accent color
-- Lineage film titles: gold underline grows on hover (`background-size` from `0% 2px` to `100% 2px`)
+- Lineage film titles: accent1 underline grows on hover (`background-size` from `0% 2px` to `100% 2px`)
 - Desktop parallax on images: slight `translateY` offset based on scroll position. Only activate on desktop via `window.matchMedia('(min-width: 768px) and (hover: hover)')`. No parallax on mobile/touch.
 
 ### Performance Rules
@@ -242,3 +244,5 @@ Conversational-literate Russian. Use ты form, not вы. No formal or academic 
 8. Set `lang="ru"` on the `<html>` element.
 9. **Scroll-snap and keyboard navigation must work correctly.** `scroll-snap-type: y mandatory` on the container, `scroll-snap-align: start` on each slide. Arrow keys for navigation.
 10. **Save the file to the project root** and tell the user the filename when done.
+11. Include `<meta name="viewport" content="width=device-width, initial-scale=1">` for proper mobile rendering.
+12. Each slide is a full-viewport section (`min-height: 100vh`) inside a scroll-snap container.
