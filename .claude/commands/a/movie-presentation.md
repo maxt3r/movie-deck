@@ -151,6 +151,8 @@ Spoiler-rich scene analysis. Now that the viewer has seen the film:
 
 Be specific: name scenes, describe shots, reference dialogue. This is the reward for watching attentively. Use the technique definitions from the Craft slide if they apply here too (no need to re-define them).
 
+Layout: body text left-aligned with generous margins. For two-slide breakdowns, use different layout patterns on each (e.g., one left-aligned, one with a pull quote or image accent) to maintain visual variety.
+
 For complex films, split into two slides: one for craft/technique analysis, one for thematic/narrative analysis.
 
 #### Slide 10 — Обсуждение (Discuss)
@@ -300,12 +302,12 @@ Every slide uses `IntersectionObserver` (threshold ~0.15) to add a `.visible` cl
 - **Specificity over vagueness** — describe a specific shot, a specific color shift, a specific sound. Never write "великолепная операторская работа" or "потрясающая игра актёров."
 - **One idea per slide** — do not overload. Each slide has one purpose.
 - **Active voice, confident tone** — no hedging. Avoid: возможно, некоторые считают, можно сказать что. Just say it.
-- **Rhetorical questions** — use exactly one per presentation, placed in slide 7 or 8.
+- **Rhetorical questions** — use exactly one in the body prose, placed in slide 7 or 8. Discussion prompts on the post-watch slide are questions by nature and do not count toward this limit.
 - **Show over tell** — describe what the viewer will see/hear/feel, not abstract judgments.
 - **No exclamation points** — ever. Confidence does not shout.
 - **Narrative arc across slides** — the pre-watch slides are not isolated info cards. Each slide's opening line subtly connects to the previous one, building momentum toward "press play." Think of the pre-watch section as a story: enter the world → meet the creators → discover the craft → receive your mission → see the lineage → understand why it matters → go.
-- **Inline education, not lectures** — when a cinema term appears, define it conversationally in one clause. "диегетический звук (diegetic sound — звук, который слышат сами персонажи)" feels natural; a separate "Definition:" block feels like a textbook. Max 3-4 definitions per presentation.
-- **Scene-anchored specificity** — viewing cues must name a recognizable moment ("the first scene," "when the camera enters the apartment"). Vague cues ("notice the cinematography") are useless.
+- **Inline education, not lectures** — see Craft slide (Slide 4) for format, limits, and examples. Definitions should feel conversational, never like a textbook.
+- **Scene-anchored specificity** — see Watch For slide (Slide 5) for rules and good/bad examples. Vague cues are useless.
 
 ---
 
@@ -348,6 +350,7 @@ Conversational-literate Russian. Use ты form, not вы (except in the post-wat
 
 - Set `lang="ru"` on the `<html>` root element
 - Do NOT wrap names or titles in `<span lang="en">` tags — everything stays visually uniform
+- Parenthetical English text is rendered as plain inline text within the same HTML element as the surrounding Russian. No special markup needed.
 
 ---
 
@@ -435,8 +438,8 @@ These presentations are designed for TV viewing (16:9, couch distance). All size
 | Lineage posters | `90px` width |
 | Lineage titles | `1.15rem` |
 | Lineage descriptions | `1.05rem` |
-| Verdict quote | `1.7rem` |
-| Verdict body | `1.4rem` |
+| Why It Matters quote | `1.7rem` |
+| Why It Matters body | `1.4rem` |
 | CTA text | `1.6rem` |
 | CTA closer | `1.5rem` |
 | Indicators | `10px` dots |
@@ -449,8 +452,8 @@ These presentations are designed for TV viewing (16:9, couch distance). All size
 | Watch Next titles | `1.15rem` |
 | Watch Next descriptions | `1.1rem` |
 
-### Context slide layout
-Left-aligned with `margin-left: 12vw`, max-width `820px`.
+### Body slide layout
+Default for text-heavy slides (World, People, Craft, Breakdown): left-aligned with `margin-left: 12vw`, max-width `820px`.
 
 ### Mobile override
 At `max-width: 600px`, scale body text down to `~1.05rem`, hero title to `clamp(3rem, 14vw, 6rem)`, context margin to `1.5rem`, lineage films to single column.
